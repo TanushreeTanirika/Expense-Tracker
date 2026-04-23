@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Premium Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Additional subtle overrides just for auth layout if needed */
+    .auth-toggle {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .auth-toggle span {
+      color: var(--accent-color);
+      font-weight: 600;
+    }
+    .auth-toggle span:hover {
+      text-decoration: underline;
+    }
+    #error-msg {
+      color: var(--danger);
+      font-size: 0.85rem;
+      text-align: center;
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Animated Orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <main class="app-container">
+    <header class="app-header">
+      <div class="header-title">
+        <i class="ph-fill ph-lock-key"></i>
+        <h1 id="auth-title">Welcome Back</h1>
+      </div>
+      <p class="subtitle" id="auth-subtitle">Login to manage your finances</p>
+    </header>
+
+    <div id="error-msg"></div>
+
+    <section class="auth-section">
+      <form id="auth-form">
+        <div class="form-control">
+          <label for="username">Username</label>
+          <div class="input-wrapper">
+            <i class="ph ph-user"></i>
+            <input type="text" id="username" placeholder="Enter your username" required autocomplete="off">
+          </div>
+        </div>
+        <div class="form-control">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <i class="ph ph-lock"></i>
+            <input type="password" id="password" placeholder="Enter your password" required>
+          </div>
+        </div>
+        <button class="btn" type="submit" id="auth-submit">
+          <span id="btn-text">Login</span>
+          <i class="ph ph-sign-in"></i>
+        </button>
+      </form>
+
+      <p class="auth-toggle">
+        <span id="toggle-text">Don't have an account? Register here.</span>
+      </p>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>

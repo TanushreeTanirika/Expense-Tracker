@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <i class="ph-fill ph-chart-pie-slice"></i>
+        <h2>FinTrack</h2>
+      </div>
+      <nav class="menu">
+        <a href="#" class="active"><i class="ph ph-squares-four"></i> Dashboard</a>
+        <a href="#" id="logout-btn"><i class="ph ph-sign-out"></i> Logout</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="content">
+      <header class="top-nav">
+        <h1 id="user-greeting">Overview</h1>
+        <div class="user-profile">
+          <div class="avatar"><i class="ph ph-user"></i></div>
+        </div>
+      </header>
+
+      <div class="grid-layout">
+        
+        <!-- Left Column: Stats & Chart -->
+        <div class="left-col">
+          <div class="stats-row">
+            <div class="stat-card">
+              <span class="stat-title">Total Balance</span>
+              <h2 id="balance" class="stat-value">₹0.00</h2>
+            </div>
+            <div class="stat-card income">
+              <span class="stat-title">Income</span>
+              <h3 id="money-plus">+₹0.00</h3>
+            </div>
+            <div class="stat-card expense">
+              <span class="stat-title">Expense</span>
+              <h3 id="money-minus">-₹0.00</h3>
+            </div>
+          </div>
+
+          <div class="chart-container card">
+            <h3>Income vs Expense</h3>
+            <canvas id="expenseChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Right Column: Add & History -->
+        <div class="right-col">
+          
+          <div class="add-tx card">
+            <h3>Add Transaction</h3>
+            <form id="form">
+              <div class="form-control">
+                <input type="text" id="text" placeholder="Description" required autocomplete="off">
+              </div>
+              <div class="form-control">
+                <input type="number" id="amount" placeholder="Amount (e.g., -500 or 1500)" required>
+              </div>
+              <button class="btn" type="submit">Add <i class="ph ph-plus-circle"></i></button>
+            </form>
+          </div>
+
+          <div class="history-list card">
+            <h3>Recent History</h3>
+            <ul id="list" class="list">
+              <!-- Transactions injected here -->
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
